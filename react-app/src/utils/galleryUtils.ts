@@ -7,25 +7,22 @@ export interface GalleryItem {
   readonly imageId: string;
 }
 
-function proxyImageUrl(url: string): string {
-  if (url.startsWith("http://")) {
-    return `${API_PREFIX}/image-proxy?url=${encodeURIComponent(url)}`;
-  }
-  return url;
+function photoUrl(imageId: string): string {
+  return `${API_PREFIX}/photos/${imageId}`;
 }
 
 export const mapRecordToGalleryItem = (record: QueryResultDocumentInfo): GalleryItem | null => {
   const metadata = (record.metadata || {}) as Record<string, string>;
-  const url = typeof metadata.url === "string" ? metadata.url : undefined;
+  const imageId = typeof metadata.image_id === "string" ? metadata.image_id : undefined;
 
-  if (!url) {
+  if (!imageId) {
     return null;
   }
 
   return {
     id: record.id,
     caption: record.text,
-    url: proxyImageUrl(url),
-    imageId: typeof metadata.image_id === "string" ? metadata.image_id : record.id,
+    url: photoUrl(imageId),
+    imageId,
   };
 };
