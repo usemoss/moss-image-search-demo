@@ -309,7 +309,7 @@ const ImageSearchPage = () => {
         <div className={`speed-badge-hero ${getSpeedBadgeClass(queryMetrics.timeTakenInMs)}`}>
           <span className="speed-badge-dot" />
           <span className="speed-badge-value">{Math.round(queryMetrics.timeTakenInMs)}ms</span>
-          <span className="speed-badge-label">server-side query time</span>
+          <span className="speed-badge-label">query time</span>
         </div>
       ) : indexState.loaded && !queryMetrics ? (
         <div className="speed-badge-hero speed-badge--green">
