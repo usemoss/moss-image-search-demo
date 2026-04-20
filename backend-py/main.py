@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 from fastapi import APIRouter, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
-from inferedge_moss import MossClient
+from moss import MossClient
 from moss_core import QueryOptions
 
 load_dotenv(Path(__file__).parent.parent / ".env")
